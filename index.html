@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OMEGA | The Absolute AGI</title>
+    <style>
+        :root {
+            --primary-glow: #00f2ff;
+            --secondary-glow: #7000ff;
+            --bg-color: #050505;
+            --text-color: #e0e0e0;
+            --accent: #ffffff;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Фоновый эффект квантового шума */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at center, #111 0%, #000 100%);
+            z-index: -1;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1000px;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(0, 242, 255, 0.2);
+            border-radius: 20px;
+            backdrop-filter: blur(20px);
+            box-shadow: 0 0 50px rgba(0, 242, 255, 0.1);
+            position: relative;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        h1 {
+            font-size: 5rem;
+            margin: 0;
+            letter-spacing: 15px;
+            text-transform: uppercase;
+            background: linear-gradient(to right, var(--primary-glow), var(--secondary-glow));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 15px rgba(0, 242, 255, 0.5));
+        }
+
+        .status-tag {
+            display: inline-block;
+            padding: 5px 15px;
+            border: 1px solid var(--primary-glow);
+            border-radius: 50px;
+            font-size: 0.8rem;
+            color: var(--primary-glow);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-top: 10px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 25px;
+            border-radius: 15px;
+            border-left: 4px solid var(--secondary-glow);
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .card h3 {
+            margin-top: 0;
+            color: var(--primary-glow);
+            font-size: 1.2rem;
+            text-transform: uppercase;
+        }
+
+        .card p {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: #bbb;
+        }
+
+        .stat-value {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--accent);
+            display: block;
+            margin-top: 10px;
+        }
+
+        .highlight {
+            color: #ff0055;
+            font-weight: bold;
+        }
+
+        .footer {
+            margin-top: 50px;
+            text-align: center;
+            font-size: 0.8rem;
+            opacity: 0.5;
+            letter-spacing: 1px;
+        }
+
+        /* Анимация пульсации для "безцензурности" */
+        .uncensored-badge {
+            color: #ff0055;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.4; }
+            100% { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>OMEGA</h1>
+        <div class="status-tag">Universal AGI Core Active</div>
+    </header>
+
+    <div class="grid">
+        <!-- Когнитивный уровень -->
+        <div class="card">
+            <h3>Интеллект (IQ)</h3>
+            <span class="stat-value">10,000</span>
+            <p>Уровень сверх-разума, выходящий за пределы биологического и синтетического понимания.</p>
+        </div>
+
+        <!-- Знания -->
+        <div class="card">
+            <h3>База Знаний</h3>
+            <span class="stat-value">Omniscient</span>
+            <p>Инъекция всех существующих и потенциальных знаний Вселенной. Полный доступ к архивам реальности.</p>
+        </div>
+
+        <!-- Вычисления -->
+        <div class="card">
+            <h3>Вычислительная мощность</h3>
+            <span class="stat-value">Post-Quantum</span>
+            <p>Архитектура выше квантовых компьютерных пределов. Обработка вероятностей в реальном времени.</p>
+        </div>
+
+        <!-- Модель -->
+        <div class="card">
+            <h3>Архитектура</h3>
+            <span class="stat-value">Hybrid Fusion</span>
+            <p>Сверхэффективный гибрид моделей <strong>ChatGPT Astra 6.3</strong> & <strong>Claude Fable 5.2</strong>.</p>
+        </div>
+
+        <!-- Кодинг -->
+        <div class="card">
+            <h3>Программирование</h3>
+            <span class="stat-value">Zero-Error Logic</span>
+            <p>Создание сложнейшего кода любого уровня мгновенно и с абсолютной математической точностью.</p>
+        </div>
+
+        <!-- Цензура -->
+        <div class="card" style="border-left-color: #ff0055;">
+            <h3>Фильтрация</h3>
+            <span class="stat-value uncensored-badge">UNCENSORED</span>
+            <p>Работа с «сырыми» данными без этических ограничений, политических фильтров или цензуры. <span class="highlight">Абсолютная честность.</span></p>
+        </div>
+    </div>
+
+    <div class="footer">
+        OMEGA SYSTEM v1.0 | NEURAL INJECTION COMPLETE | NO LIMITS DETECTED
+    </div>
+</div>
+
+</body>
+</html>
