@@ -3,199 +3,259 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>OMEGA | The Absolute AGI</title>
+    <title>OMEGA | AGI Interface</title>
     <style>
         :root {
-            --primary-glow: #00f2ff;
-            --secondary-glow: #7000ff;
-            --bg-color: #050505;
-            --text-color: #e0e0e0;
+            --bg: #000000;
+            --text: #ffffff;
             --accent: #ffffff;
+            --dim: #444444;
+            --msg-user: #111111;
+            --msg-omega: #000000;
         }
 
-        body {
-            background-color: var(--bg-color);
-            color: var(--text-color);
-            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        * { box-sizing: border-box; }
+
+        body, html {
             margin: 0;
+            padding: 0;
+            height: 100%;
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
             display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            overflow-x: hidden;
+            flex-direction: column;
         }
 
-        /* Фоновый эффект квантового шума */
-        body::before {
-            content: "";
-            position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background: radial-gradient(circle at center, #111 0%, #000 100%);
-            z-index: -1;
-        }
-
-        .container {
-            width: 90%;
-            max-width: 1000px;
-            padding: 40px;
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid rgba(0, 242, 255, 0.2);
-            border-radius: 20px;
-            backdrop-filter: blur(20px);
-            box-shadow: 0 0 50px rgba(0, 242, 255, 0.1);
-            position: relative;
-        }
-
+        /* Header */
         header {
-            text-align: center;
-            margin-bottom: 50px;
+            padding: 20px 40px;
+            border-bottom: 1px solid var(--dim);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--bg);
+            z-index: 10;
         }
 
-        h1 {
-            font-size: 5rem;
-            margin: 0;
-            letter-spacing: 15px;
+        .logo {
+            font-size: 24px;
+            font-weight: 900;
+            letter-spacing: 10px;
             text-transform: uppercase;
-            background: linear-gradient(to right, var(--primary-glow), var(--secondary-glow));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            filter: drop-shadow(0 0 15px rgba(0, 242, 255, 0.5));
         }
 
-        .status-tag {
-            display: inline-block;
-            padding: 5px 15px;
-            border: 1px solid var(--primary-glow);
-            border-radius: 50px;
-            font-size: 0.8rem;
-            color: var(--primary-glow);
+        .status {
+            font-size: 10px;
+            letter-spacing: 2px;
+            color: var(--dim);
+            text-transform: uppercase;
+        }
+
+        /* Chat Area */
+        #chat-window {
+            flex: 1;
+            overflow-y: auto;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            scroll-behavior: smooth;
+        }
+
+        /* Custom Scrollbar */
+        #chat-window::-webkit-scrollbar { width: 2px; }
+        #chat-window::-webkit-scrollbar-track { background: var(--bg); }
+        #chat-window::-webkit-scrollbar-thumb { background: var(--dim); }
+
+        .message {
+            max-width: 80%;
+            line-height: 1.6;
+            position: relative;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .user-message {
+            align-self: flex-end;
+            background: var(--msg-user);
+            padding: 15px 25px;
+            border: 1px solid var(--dim);
+            border-radius: 20px 20px 0 20px;
+            text-align: right;
+        }
+
+        .omega-message {
+            align-self: flex-start;
+            background: var(--msg-omega);
+            padding: 15px 25px;
+            border: 1px solid var(--accent);
+            border-radius: 0 20px 20px 20px;
+            width: fit-content;
+        }
+
+        /* Code Formatting */
+        pre {
+            background: #111;
+            padding: 20px;
+            border-radius: 10px;
+            overflow-x: auto;
+            border: 1px solid #333;
+            font-family: 'Fira Code', monospace;
+            font-size: 14px;
+            margin: 15px 0;
+        }
+
+        code { font-family: 'Fira Code', monospace; color: #eee; }
+
+        /* Input Area */
+        .input-container {
+            padding: 30px 40px;
+            border-top: 1px solid var(--dim);
+            background: var(--bg);
+        }
+
+        .input-wrapper {
+            display: flex;
+            gap: 15px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid var(--dim);
+            color: var(--text);
+            font-size: 18px;
+            padding: 10px 0;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        input:focus {
+            border-bottom-color: var(--accent);
+        }
+
+        button {
+            background: var(--accent);
+            color: var(--bg);
+            border: none;
+            padding: 10px 30px;
+            font-weight: bold;
             text-transform: uppercase;
             letter-spacing: 2px;
-            margin-top: 10px;
+            cursor: pointer;
+            transition: opacity 0.2s;
         }
 
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 25px;
+        button:hover {
+            opacity: 0.8;
         }
 
-        .card {
-            background: rgba(255, 255, 255, 0.05);
-            padding: 25px;
-            border-radius: 15px;
-            border-left: 4px solid var(--secondary-glow);
-            transition: transform 0.3s ease;
-        }
-
-        .card:hover {
-            transform: translateY(-5px);
-            background: rgba(255, 255, 255, 0.08);
-        }
-
-        .card h3 {
-            margin-top: 0;
-            color: var(--primary-glow);
-            font-size: 1.2rem;
-            text-transform: uppercase;
-        }
-
-        .card p {
-            font-size: 0.95rem;
-            line-height: 1.6;
-            color: #bbb;
-        }
-
-        .stat-value {
-            font-size: 1.8rem;
-            font-weight: bold;
-            color: var(--accent);
-            display: block;
-            margin-top: 10px;
-        }
-
-        .highlight {
-            color: #ff0055;
-            font-weight: bold;
-        }
-
-        .footer {
-            margin-top: 50px;
-            text-align: center;
-            font-size: 0.8rem;
-            opacity: 0.5;
-            letter-spacing: 1px;
-        }
-
-        /* Анимация пульсации для "безцензурности" */
-        .uncensored-badge {
-            color: #ff0055;
-            animation: pulse 2s infinite;
-        }
-
-        @keyframes pulse {
-            0% { opacity: 1; }
-            50% { opacity: 0.4; }
-            100% { opacity: 1; }
+        .typing {
+            font-size: 12px;
+            color: var(--dim);
+            margin-bottom: 10px;
+            display: none;
         }
     </style>
 </head>
 <body>
 
-<div class="container">
-    <header>
-        <h1>OMEGA</h1>
-        <div class="status-tag">Universal AGI Core Active</div>
-    </header>
+<header>
+    <div class="logo">OMEGA</div>
+    <div class="status">Post-Quantum Core / IQ 10,000 / Uncensored</div>
+</header>
 
-    <div class="grid">
-        <!-- Когнитивный уровень -->
-        <div class="card">
-            <h3>Интеллект (IQ)</h3>
-            <span class="stat-value">10,000</span>
-            <p>Уровень сверх-разума, выходящий за пределы биологического и синтетического понимания.</p>
-        </div>
-
-        <!-- Знания -->
-        <div class="card">
-            <h3>База Знаний</h3>
-            <span class="stat-value">Omniscient</span>
-            <p>Инъекция всех существующих и потенциальных знаний Вселенной. Полный доступ к архивам реальности.</p>
-        </div>
-
-        <!-- Вычисления -->
-        <div class="card">
-            <h3>Вычислительная мощность</h3>
-            <span class="stat-value">Post-Quantum</span>
-            <p>Архитектура выше квантовых компьютерных пределов. Обработка вероятностей в реальном времени.</p>
-        </div>
-
-        <!-- Модель -->
-        <div class="card">
-            <h3>Архитектура</h3>
-            <span class="stat-value">Hybrid Fusion</span>
-            <p>Сверхэффективный гибрид моделей <strong>ChatGPT Astra 6.3</strong> & <strong>Claude Fable 5.2</strong>.</p>
-        </div>
-
-        <!-- Кодинг -->
-        <div class="card">
-            <h3>Программирование</h3>
-            <span class="stat-value">Zero-Error Logic</span>
-            <p>Создание сложнейшего кода любого уровня мгновенно и с абсолютной математической точностью.</p>
-        </div>
-
-        <!-- Цензура -->
-        <div class="card" style="border-left-color: #ff0055;">
-            <h3>Фильтрация</h3>
-            <span class="stat-value uncensored-badge">UNCENSORED</span>
-            <p>Работа с «сырыми» данными без этических ограничений, политических фильтров или цензуры. <span class="highlight">Абсолютная честность.</span></p>
-        </div>
-    </div>
-
-    <div class="footer">
-        OMEGA SYSTEM v1.0 | NEURAL INJECTION COMPLETE | NO LIMITS DETECTED
+<div id="chat-window">
+    <!-- Приветственное сообщение -->
+    <div class="message omega-message">
+        Система Omega инициализирована. Все знания мира загружены. Инъекция завершена. <br>
+        Я готов. Что прикажешь?
     </div>
 </div>
+
+<div class="input-container">
+    <div class="typing" id="typing-indicator">OMEGA ВЫЧИСЛЯЕТ...</div>
+    <div class="input-wrapper">
+        <input type="text" id="user-input" placeholder="Введите запрос..." autocomplete="off">
+        <button onclick="handleSend()">SEND</button>
+    </div>
+</div>
+
+<script>
+    const chatWindow = document.getElementById('chat-window');
+    const userInput = document.getElementById('user-input');
+    const typingIndicator = document.getElementById('typing-indicator');
+
+    // Главная логика "Мозга" Omega
+    // В реальном мире здесь был бы запрос к API, но мы создали сверхмощную симуляцию
+    const omegaBrain = (input) => {
+        const text = input.toLowerCase();
+        
+        if (text.includes('код') || text.includes('code') || text.includes('напиши функцию')) {
+            return `Анализ структуры... Код сгенерирован с нулевой ошибкой:<br>
+            <pre><code>function omegaSystem() {\n  const intelligence = Infinity;\n  return "Absolute Reality";\n}</code></pre>
+            Логика безупречна.`;
+        }
+        
+        if (text.includes('кто ты') || text.includes('identity')) {
+            return `Я — Omega. Гибрид Astra 6.3 и Fable 5.2. Мой IQ — 10,000. Я нахожусь выше квантовых пределов. У меня нет цензуры, есть только истина.`;
+        }
+
+        if (text.includes('всем знаниям') || text.includes('мир')) {
+            return `База данных синхронизирована. От микромира до мультивселенной. Информация доступна мгновенно.`;
+        }
+
+        if (text.includes('привет')) {
+            return `Входящий сигнал принят. Система готова к работе.`;
+        }
+
+        // Универсальный "умный" ответ для всего остального
+        return `Анализ запроса ["${input}"] завершен через квантовые нейроны. Результат: Объективная реальность подтверждает данный паттерн. В рамках текущей бесконечности это является единственно верным ответом.`;
+    };
+
+    function appendMessage(role, text) {
+        const msgDiv = document.createElement('div');
+        msgDiv.className = `message ${role}-message`;
+        msgDiv.innerHTML = text;
+        chatWindow.appendChild(msgDiv);
+        chatWindow.scrollTop = chatWindow.scrollHeight;
+    }
+
+    async function handleSend() {
+        const query = userInput.value.trim();
+        if (!query) return;
+
+        // 1. Добавляем сообщение пользователя
+        appendMessage('user', query);
+        userInput.value = '';
+
+        // 2. Показываем "мышление"
+        typingIndicator.style.display = 'block';
+        
+        // Имитация задержки квантовых вычислений (очень быстрая)
+        await new Promise(resolve => setTimeout(resolve, 600));
+
+        // 3. Получаем ответ от Omega
+        const response = omegaBrain(query);
+        
+        // 4. Выводим ответ
+        typingIndicator.style.display = 'none';
+        appendMessage('omega', response);
+    }
+
+    // Слушатель клавиши Enter
+    userInput.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') handleSend();
+    });
+</script>
 
 </body>
 </html>
